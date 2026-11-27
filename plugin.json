@@ -1,0 +1,60 @@
+{
+  "id": "lx-source-bridge",
+  "name": "洛雪音源桥",
+  "version": "1.0.0",
+  "description": "移植 ikun-music-desktop 搜索/排行榜/推荐歌单的 YesPlayMusic v3 洛雪音源聚合插件，可切换平台并内置音源。",
+  "author": "YesPlayMusic LX Bridge",
+  "icon": "icon.png",
+  "minAppVersion": "3.0.0",
+  "main": "index.js",
+  "playback": "stream",
+  "navigation": [
+    { "title": "排行榜", "page": "discover" },
+    { "title": "歌单", "page": "playlists" }
+  ],
+  "permissions": {
+    "network": ["*"],
+    "process": ["node", "curl"]
+  },
+  "settings": [
+    {
+      "key": "searchProvider",
+      "label": "平台选择",
+      "help": "搜索、首页推荐、排行榜都会使用当前平台；默认网易云音乐。",
+      "type": "select",
+      "options": [
+        { "value": "wy", "label": "网易云音乐（默认）" },
+        { "value": "tx", "label": "QQ 音乐" },
+        { "value": "kg", "label": "酷狗音乐" },
+        { "value": "kw", "label": "酷我音乐" }
+      ]
+    },
+    {
+      "key": "source",
+      "label": "选择源",
+      "type": "select",
+      "options": [
+        { "value": "auto", "label": "自动（推荐）" },
+        { "value": "jiexiang", "label": "杰翔聚合" },
+        { "value": "changqing", "label": "长青 SVIP" },
+        { "value": "qdy", "label": "全豆要聚合" },
+        { "value": "xinglan", "label": "星澜音源" }
+      ]
+    },
+    {
+      "key": "defaultQuality",
+      "label": "音质",
+      "type": "select",
+      "options": [
+        { "value": "lossless", "label": "无损 flac（默认）" },
+        { "value": "high", "label": "高音质 320k" },
+        { "value": "standard", "label": "标准 128k" }
+      ]
+    },
+    {
+      "key": "downloadDir",
+      "label": "下载目录",
+      "help": "留空默认 %USERPROFILE%\\Music。"
+    }
+  ]
+}
